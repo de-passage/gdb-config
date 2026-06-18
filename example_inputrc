@@ -1,0 +1,81 @@
+set editing-mode vi
+
+set keymap vi-command
+"\C-l": clear-screen
+"\C-x\C-r": re-read-init-file
+"\C-u": kill-line
+set keymap vi-insert
+"\C-l": clear-screen
+"\C-p": previous-history
+"\C-n": next-history
+"\C-u": kill-line
+"\C-x\C-r": re-read-init-file
+"\t": menu-complete
+"\e[Z": menu-complete-backward
+set bell-style none
+set colored-stats on
+set menu-complete-display-prefix on
+set colored-completion-prefix on
+set show-all-if-ambiguous on
+set show-all-if-unmodified on
+
+set show-mode-in-prompt
+set vi-cmd-mode-string "\1\e[2 q\2\e[0;36m< \e[m"
+set vi-ins-mode-string "\1\e[6 q\2\e[0;35m> \e[m"
+
+$if gdb
+
+set keymap vi-command
+"\M-a": "break main\C-mrun\C-m"
+"\M-u": "up\C-m"
+"\M-d": "down\C-m"
+"\M-s": "step\C-m"
+"\M-n": "next\C-m"
+"\M-f": "finish\C-m"
+"\M-v": "stepi\C-m"
+"\M-b": "nexti\C-m"
+"\C-xo": tui-other-window
+"\C-x\C-o": tui-other-window
+"\C-xa": tui-switch-mode
+"\C-x\C-a": tui-switch-mode
+"\C-xs": next-keymap
+"\C-ql": "tui layout locals\C-m"
+"\C-qa": "tui layout args\C-m"
+"\C-qb": "tui layout breakpoints\C-m"
+"\C-qs": "tui layout backtrace\C-m"
+"\C-qq": "tui layout complete\C-m"
+"\C-qt": "tui layout threads\C-m"
+"\C-qd": "tui layout asm\C-m"
+"\C-qc": "tui layout src\C-m"
+"\e[11~": "info locals\C-m"
+"\eOP": "info locals\C-m"
+"\e[15~": "continue\C-m"
+
+set keymap vi-insert
+"\M-a": "break main\C-mrun\C-m"
+"\M-c": "continue\C-m"
+"\M-u": "up\C-m"
+"\M-d": "down\C-m"
+"\M-s": "step\C-m"
+"\M-n": "next\C-m"
+"\M-f": "finish\C-m"
+"\M-i": "stepi\C-m"
+"\M-o": "nexti\C-m"
+"\C-xo": tui-other-window
+"\C-x\C-o": tui-other-window
+"\C-xa": tui-switch-mode
+"\C-x\C-a": tui-switch-mode
+"\C-xs": next-keymap
+"\C-ql": "tui layout locals\C-m"
+"\C-qa": "tui layout args\C-m"
+"\C-qb": "tui layout breakpoints\C-m"
+"\C-qs": "tui layout backtrace\C-m"
+"\C-qq": "tui layout complete\C-m"
+"\C-qt": "tui layout threads\C-m"
+"\C-qd": "tui layout asm\C-m"
+"\C-qc": "tui layout src\C-m"
+"\e[11~": "info locals\C-m"
+"\eOP": "info locals\C-m"
+"\e[15~": "continue\C-m"
+
+$endif
